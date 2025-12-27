@@ -76,4 +76,4 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # Project-specific directories
-recipes/
+orchestrations/
