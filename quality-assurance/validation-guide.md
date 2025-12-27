@@ -1,56 +1,57 @@
 # Validation Guide
 
-This guide provides clear instructions for validating recipe definitions and persona files to ensure quality and completeness.
+This guide provides clear instructions for validating orchestration definitions and persona files to ensure quality and completeness.
 
 ## Overview
 
 Validation ensures that:
-- Recipe definitions are complete and consistent
-- Persona files match recipe definitions
+- Orchestration definitions are complete and consistent
+- Organization schemas are valid and complete
+- Persona files match orchestration definitions
 - Dependencies are correctly specified
 - File locations follow project conventions
 
-**Note**: This validation guide applies to recipes in both:
-- `recipes/<recipe-name>/` - Production/user-generated recipes
-- `docs/demo-recipe/java-and-spring-boot-code-review/` - Demo recipe (complete working example)
+**Note**: This validation guide applies to orchestrations in both:
+- `orchestrations/<orchestration-name>/` - Production/user-generated orchestrations
+- `docs/demo-orchestration/java-and-spring-boot-code-review/` - Demo orchestration (complete working example)
 
-## Recipe Definition Validation
+## Orchestration Definition Validation
 
 ### Step-by-Step Validation Process
 
-1. **Read the recipe definition**: Open `recipes/<recipe-name>/artifacts/recipe-definition.md` or `docs/demo-recipe/java-and-spring-boot-code-review/artifacts/recipe-definition.md`
+1. **Read the orchestration definition**: Open `orchestrations/<orchestration-name>/artifacts/orchestration-definition.md` or `docs/demo-orchestration/java-and-spring-boot-code-review/artifacts/orchestration-definition.md`
 
-2. **Use the Quality Assurance Checklist**: Follow the checklist in `templates/recipe-definition-template.md` (Section: Quality Assurance Checklist)
+2. **Use the Quality Assurance Checklist**: Follow the checklist in `templates/orchestration-definition-template.md` (Section: Quality Assurance Checklist)
 
 3. **Manual Validation Steps**:
 
 #### Completeness Checks
 
 ```bash
-# Verify recipe definition exists
-test -f recipes/<recipe-name>/artifacts/recipe-definition.md && echo "✓ Recipe definition exists" || echo "✗ Missing recipe definition"
+# Verify orchestration definition exists
+test -f orchestrations/<orchestration-name>/artifacts/orchestration-definition.md && echo "✓ Orchestration definition exists" || echo "✗ Missing orchestration definition"
 
-# Verify recipe requirements exist
-test -f recipes/<recipe-name>/artifacts/recipe-requirements.md && echo "✓ Recipe requirements exist" || echo "✗ Missing recipe requirements"
+# Verify requirements exist
+test -f orchestrations/<orchestration-name>/artifacts/requirements.md && echo "✓ Requirements exist" || echo "✗ Missing requirements"
 ```
 
 **Checklist**:
-- [ ] Recipe name is present and descriptive (3-10 words)
+- [ ] Orchestration name is present and descriptive (3-10 words)
 - [ ] Purpose section has at least 2-3 sentences
 - [ ] Personas section has at least 3 personas (typically 5-12)
 - [ ] Sequence section has at least 4 steps (typically 4-15)
-- [ ] Recipe Manager persona is included (unless explicitly excluded)
-- [ ] Recipe Analyst persona is included (unless explicitly excluded)
+- [ ] Orchestrator persona is included (unless explicitly excluded)
+- [ ] Analyst persona is included (unless explicitly excluded)
 
 #### Consistency Checks
 
 **Persona Name Matching**:
 ```bash
 # Extract persona names from Personas section
-grep -E "^[A-Z][a-zA-Z ]+:" recipes/<recipe-name>/artifacts/recipe-definition.md | sed 's/:.*//' > /tmp/personas.txt
+grep -E "^[A-Z][a-zA-Z ]+:" orchestrations/<orchestration-name>/artifacts/orchestration-definition.md | sed 's/:.*//' > /tmp/personas.txt
 
 # Extract persona names from Sequence section
-grep -E "^[0-9]+\." recipes/<recipe-name>/artifacts/recipe-definition.md | grep -oE "[A-Z][a-zA-Z ]+" | sort -u > /tmp/sequence-personas.txt
+grep -E "^[0-9]+\." orchestrations/<orchestration-name>/artifacts/orchestration-definition.md | grep -oE "[A-Z][a-zA-Z ]+" | sort -u > /tmp/sequence-personas.txt
 
 # Compare (manual review needed)
 echo "Personas in Personas section:"
@@ -63,7 +64,7 @@ cat /tmp/sequence-personas.txt
 - [ ] All persona names in Sequence section match Personas section exactly (case-sensitive)
 - [ ] Persona names use consistent capitalization throughout
 - [ ] All personas listed in Personas section are referenced in at least one sequence step
-- [ ] Recipe name matches the intended directory name (when slugified)
+- [ ] Orchestration name matches the intended directory name (when slugified)
 
 #### Logic and Dependency Checks
 
@@ -71,8 +72,8 @@ cat /tmp/sequence-personas.txt
 - [ ] Sequence steps are in logical dependency order
 - [ ] First steps don't require artifacts that don't exist
 - [ ] Later steps can clearly identify their input artifacts
-- [ ] Recipe Manager step comes after other personas have produced artifacts
-- [ ] Recipe Analyst step comes after all other personas have completed
+- [ ] Orchestrator step comes after other personas have produced artifacts
+- [ ] Analyst step comes after all other personas have completed
 - [ ] No circular dependencies between steps
 - [ ] Steps are mutually exclusive or clearly sequential
 
@@ -97,16 +98,18 @@ cat /tmp/sequence-personas.txt
 #### File Structure Checks
 
 **Checklist**:
-- [ ] Recipe name is suitable for directory naming (no special characters)
+- [ ] Orchestration name is suitable for directory naming (no special characters)
 - [ ] References to artifacts use consistent naming (kebab-case, descriptive)
-- [ ] Recipe Manager and Recipe Analyst artifacts reference `recipe-analysis-report/` folder
+- [ ] Orchestrator and Analyst artifacts reference `orchestration-analysis-report/` folder
+- [ ] Compiler persona is included as final step (if applicable)
+- [ ] Compiler artifacts reference `final-product/` folder
 
 ### Validation Script (Manual Process)
 
 Since automated validation isn't implemented, follow this manual process:
 
-1. **Open recipe definition** in your editor
-2. **Create a validation checklist** by copying the Quality Assurance Checklist from `templates/recipe-definition-template.md`
+1. **Open orchestration definition** in your editor
+2. **Create a validation checklist** by copying the Quality Assurance Checklist from `templates/orchestration-definition-template.md`
 3. **Go through each item** systematically:
    - Read the relevant section
    - Check if the requirement is met
@@ -119,7 +122,7 @@ Since automated validation isn't implemented, follow this manual process:
 | Error | How to Identify | How to Fix |
 |-------|----------------|------------|
 | Persona name mismatch | Compare names in Personas vs Sequence sections | Use find-and-replace to standardize |
-| Missing Recipe Manager | Check Personas section | Add Recipe Manager persona definition |
+| Missing Orchestrator | Check Personas section | Add Orchestrator persona definition |
 | Circular dependency | Step 1 needs Step 5 output, Step 5 needs Step 1 output | Reorder steps to fix dependency chain |
 | Vague step description | Step says "Do analysis" without specifics | Add specific actions and output artifacts |
 | Unused persona | Persona in Personas section but not in Sequence | Either add to sequence or remove from Personas |
@@ -129,7 +132,7 @@ Since automated validation isn't implemented, follow this manual process:
 
 ### Validation Checklist for Persona Files
 
-For each persona file in `recipes/<recipe-name>/personas/`:
+For each persona file in `orchestrations/<orchestration-name>/personas/`:
 
 #### File Structure
 
@@ -139,16 +142,16 @@ For each persona file in `recipes/<recipe-name>/personas/`:
 
 #### Front-Matter Block
 
-- [ ] **Persona Name**: Matches exactly from recipe definition (case-sensitive)
-- [ ] **Recipe Name**: Matches recipe name from recipe definition
-- [ ] **Recipe Step #**: Matches step number where persona first appears
+- [ ] **Persona Name**: Matches exactly from orchestration definition (case-sensitive)
+- [ ] **Orchestration Name**: Matches orchestration name from orchestration definition
+- [ ] **Orchestration Step #**: Matches step number where persona first appears
 - [ ] **Primary Goal**: 1-2 sentence summary
 - [ ] **Inputs**: Lists all required input files with descriptions
 - [ ] **Outputs**: Lists all output files with descriptions (correct paths)
 
 #### CRISPE Sections
 
-- [ ] **Context**: 2-4 sentences describing persona's role in recipe
+- [ ] **Context**: 2-4 sentences describing persona's role in orchestration
 - [ ] **Role**: 2-4 sentences defining expertise and responsibilities
 - [ ] **Instructions**: Numbered, actionable steps including:
   - Step 1: "Read input files" (lists files)
@@ -160,25 +163,27 @@ For each persona file in `recipes/<recipe-name>/personas/`:
 
 #### File Location Compliance
 
-- [ ] No references to root directory paths (`../recipe-definition.md`, `/recipe-definition.md`)
+- [ ] No references to root directory paths (`../orchestration-definition.md`, `/orchestration-definition.md`)
 - [ ] All file references use `artifacts/` relative paths
-- [ ] Recipe Manager/Analyst outputs use `artifacts/recipe-analysis-report/` path
-- [ ] Standard persona outputs use `artifacts/` path
+- [ ] Orchestrator/Analyst outputs use `artifacts/orchestration-analysis-report/` path
+- [ ] Compiler outputs use `artifacts/final-product/` path
+- [ ] Standard persona outputs use `artifacts/` path or organization schema paths (if schema exists)
+- [ ] Organization schema is referenced when determining output paths (if schema exists)
 
 ### Validation Process for Persona Files
 
-1. **Count personas**: Verify number of persona files matches number in recipe definition
+1. **Count personas**: Verify number of persona files matches number in orchestration definition
    ```bash
-   # Count persona files (for recipes in recipes/ directory)
-   ls recipes/<recipe-name>/personas/*.md | wc -l
+   # Count persona files (for orchestrations in orchestrations/ directory)
+   ls orchestrations/<orchestration-name>/personas/*.md | wc -l
    
-   # Count persona files (for demo recipe)
-   ls docs/demo-recipe/java-and-spring-boot-code-review/personas/*.md | wc -l
+   # Count persona files (for demo orchestration)
+   ls docs/demo-orchestration/java-and-spring-boot-code-review/personas/*.md | wc -l
    
-   # Count personas in recipe definition
-   grep -c "^[A-Z]" recipes/<recipe-name>/artifacts/recipe-definition.md
-   # or for demo recipe:
-   grep -c "^[A-Z]" docs/demo-recipe/java-and-spring-boot-code-review/artifacts/recipe-definition.md
+   # Count personas in orchestration definition
+   grep -c "^[A-Z]" orchestrations/<orchestration-name>/artifacts/orchestration-definition.md
+   # or for demo orchestration:
+   grep -c "^[A-Z]" docs/demo-orchestration/java-and-spring-boot-code-review/artifacts/orchestration-definition.md
    ```
 
 2. **Verify numbering**: Check that personas are numbered by sequence order
@@ -187,7 +192,7 @@ For each persona file in `recipes/<recipe-name>/personas/`:
    - etc.
 
 3. **Check front-matter**: For each persona file:
-   - Verify Persona Name matches recipe definition exactly
+   - Verify Persona Name matches orchestration definition exactly
    - Verify Inputs list matches what's available from previous steps
    - Verify Outputs use correct paths
 
@@ -202,16 +207,16 @@ While automated validation scripts are not yet implemented, you can use these co
 ### Check File Locations
 
 ```bash
-# Verify no recipe files in root
-if [ -f recipe-requirements.md ] || [ -f recipe-definition.md ]; then
-  echo "✗ ERROR: Recipe files found in root directory"
+# Verify no orchestration files in root
+if [ -f orchestration-requirements.md ] || [ -f orchestration-definition.md ]; then
+  echo "✗ ERROR: Orchestration files found in root directory"
   exit 1
 else
   echo "✓ Root directory is clean"
 fi
 
-# Verify recipe structure
-if [ ! -d "recipes/<recipe-name>/artifacts" ]; then
+# Verify orchestration structure
+if [ ! -d "orchestrations/<orchestration-name>/artifacts" ]; then
   echo "✗ ERROR: Artifacts directory missing"
   exit 1
 else
@@ -219,11 +224,11 @@ else
 fi
 
 # Verify required files exist
-if [ ! -f "recipes/<recipe-name>/artifacts/recipe-definition.md" ]; then
-  echo "✗ ERROR: recipe-definition.md missing"
+if [ ! -f "orchestrations/<orchestration-name>/artifacts/orchestration-definition.md" ]; then
+  echo "✗ ERROR: orchestration-definition.md missing"
   exit 1
 else
-  echo "✓ recipe-definition.md exists"
+  echo "✓ orchestration-definition.md exists"
 fi
 ```
 
@@ -231,30 +236,31 @@ fi
 
 ```bash
 # Extract personas from Personas section
-grep -E "^[A-Z][a-zA-Z ]+:" recipes/<recipe-name>/artifacts/recipe-definition.md | sed 's/:.*//' | sort
+grep -E "^[A-Z][a-zA-Z ]+:" orchestrations/<orchestration-name>/artifacts/orchestration-definition.md | sed 's/:.*//' | sort
 
 # Extract personas from Sequence section
-grep -E "^[0-9]+\." recipes/<recipe-name>/artifacts/recipe-definition.md | grep -oE "[A-Z][a-zA-Z ]+" | sort -u
+grep -E "^[0-9]+\." orchestrations/<orchestration-name>/artifacts/orchestration-definition.md | grep -oE "[A-Z][a-zA-Z ]+" | sort -u
 ```
 
 ## Validation Workflow
 
 ### Before Generating Personas
 
-1. ✅ Validate recipe definition using Quality Assurance Checklist
-2. ✅ Fix any validation errors
-3. ✅ Verify recipe definition is complete
+1. ✅ Validate orchestration definition using Quality Assurance Checklist
+2. ✅ Validate organization schema (if created in Step 2.6)
+3. ✅ Fix any validation errors
+4. ✅ Verify orchestration definition is complete
 
 ### After Generating Personas
 
 1. ✅ Validate persona files using Persona File Validation Checklist
-2. ✅ Verify persona count matches recipe definition
+2. ✅ Verify persona count matches orchestration definition
 3. ✅ Check file paths and naming conventions
 4. ✅ Review front-matter for accuracy
 
-### Before Executing Recipe
+### Before Executing Orchestration
 
-1. ✅ Final validation of recipe definition
+1. ✅ Final validation of orchestration definition
 2. ✅ Final validation of persona files
 3. ✅ Verify all input files exist for first persona
 4. ✅ Check directory structure is correct
@@ -263,9 +269,9 @@ grep -E "^[0-9]+\." recipes/<recipe-name>/artifacts/recipe-definition.md | grep 
 
 If validation fails and you're unsure how to fix it:
 
-1. **Review the demo recipe**: `docs/demo-recipe/java-and-spring-boot-code-review/` - Complete working example with all personas
+1. **Review the demo orchestration**: `docs/demo-orchestration/java-and-spring-boot-code-review/` - Complete working example with all personas
 3. **Check troubleshooting guide**: `docs/troubleshooting.md`
-4. **Review templates**: `templates/recipe-definition-template.md` and `templates/persona-template.md`
+4. **Review templates**: `templates/orchestration-definition-template.md` and `templates/persona-template.md`
 5. **Use Quality Assurance Checklists**: They're designed to catch common issues
 
 ---

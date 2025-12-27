@@ -1,4 +1,4 @@
-# Java and Spring Boot Code Review Recipe
+# Java and Spring Boot Code Review Orchestration
 
 ## Problem Statement
 
@@ -6,9 +6,9 @@ Development teams need a systematic, comprehensive approach to review Java and S
 
 ## Project Description
 
-This recipe provides a complete, automated code review system for Java and Spring Boot applications. It uses multiple specialized personas to analyze code quality, Spring Boot best practices, and framework usage patterns. The recipe produces comprehensive reports with categorized findings, severity ratings, actionable recommendations, quality metrics, risk assessments, and prioritized implementation roadmaps.
+This orchestration provides a complete, automated code review system for Java and Spring Boot applications. It uses multiple specialized personas to analyze code quality, Spring Boot best practices, and framework usage patterns. The orchestration produces comprehensive reports with categorized findings, severity ratings, actionable recommendations, quality metrics, risk assessments, and prioritized implementation roadmaps.
 
-The recipe covers:
+The orchestration covers:
 - **Code Quality**: Java coding standards, SOLID principles, design patterns, code smells, maintainability
 - **Spring Boot Best Practices**: Dependency injection, configuration management, annotation usage, framework conventions, actuator setup
 - **Comprehensive Analysis**: Gap analysis, quality metrics, risk assessment, prioritized recommendations
@@ -18,20 +18,20 @@ The recipe covers:
 ### Prerequisites
 
 - Access to the Java and Spring Boot codebase you want to review
-- An LLM capable of executing the recipe (e.g., Claude, GPT-4, or similar)
-- The recipe files in `docs/demo-recipe/java-and-spring-boot-code-review/`
+- An LLM capable of executing the orchestration (e.g., Claude, GPT-4, or similar)
+- The orchestration files in `docs/demo-orchestration/java-and-spring-boot-code-review/`
 
 ### Quick Start
 
-1. **Navigate to the recipe directory**:
+1. **Navigate to the orchestration directory**:
    ```bash
-   cd docs/demo-recipe/java-and-spring-boot-code-review/
+   cd docs/demo-orchestration/java-and-spring-boot-code-review/
    ```
 
-2. **Execute the recipe**:
-   Ask your LLM to execute the recipe by saying:
+2. **Execute the orchestration**:
+   Ask your LLM to execute the orchestration by saying:
    ```
-   Execute the recipe execution guide in docs/demo-recipe/java-and-spring-boot-code-review/recipe-execution-guide.md
+   Execute the orchestration execution guide in docs/demo-orchestration/java-and-spring-boot-code-review/orchestration-execution-guide.md
    ```
 
    The LLM will automatically:
@@ -43,7 +43,7 @@ The recipe covers:
    After execution, review the artifacts in the `artifacts/` folder:
    - `code-quality-review.md` - Code quality analysis
    - `spring-boot-review.md` - Spring Boot-specific review
-   - `recipe-analysis-report/` - Comprehensive analysis reports
+   - `orchestration-analysis-report/` - Comprehensive analysis reports
 
 ### Step-by-Step Execution
 
@@ -62,21 +62,21 @@ If you prefer to execute personas manually:
 - **What it does**: Reviews Spring Boot-specific implementations, configuration, annotations, and framework conventions
 
 #### Step 3: Summary and Status
-- **Persona**: Recipe Manager
-- **File**: `personas/03-recipe-manager.md`
+- **Persona**: Orchestrator
+- **File**: `personas/03-orchestration-manager.md`
 - **Outputs**: 
-  - `artifacts/recipe-analysis-report/project-summary.md`
-  - `artifacts/recipe-analysis-report/status-dashboard.md`
-- **What it does**: Compiles findings from all reviews into executive summaries and tracks recipe progress
+  - `artifacts/orchestration-analysis-report/project-summary.md`
+  - `artifacts/orchestration-analysis-report/status-dashboard.md`
+- **What it does**: Compiles findings from all reviews into executive summaries and tracks orchestration progress
 
 #### Step 4: Comprehensive Analysis
-- **Persona**: Recipe Analyst
-- **File**: `personas/04-recipe-analyst.md`
+- **Persona**: Analyst
+- **File**: `personas/04-orchestration-analyst.md`
 - **Outputs**:
-  - `artifacts/recipe-analysis-report/gap-analysis.md`
-  - `artifacts/recipe-analysis-report/quality-metrics.md`
-  - `artifacts/recipe-analysis-report/risk-assessment.md`
-  - `artifacts/recipe-analysis-report/prioritized-recommendations.md`
+  - `artifacts/orchestration-analysis-report/gap-analysis.md`
+  - `artifacts/orchestration-analysis-report/quality-metrics.md`
+  - `artifacts/orchestration-analysis-report/risk-assessment.md`
+  - `artifacts/orchestration-analysis-report/prioritized-recommendations.md`
 - **What it does**: Performs gap analysis, creates quality metrics, assesses risks, and provides prioritized recommendations with implementation roadmaps
 
 ### Understanding the Outputs
@@ -93,38 +93,38 @@ If you prefer to execute personas manually:
 - Framework-specific best practices and optimization opportunities
 - Detailed recommendations for Spring Boot improvements
 
-#### Project Summary (`recipe-analysis-report/project-summary.md`)
+#### Project Summary (`orchestration-analysis-report/project-summary.md`)
 - Executive overview of all findings
 - Consolidated key findings from all reviews
 - Critical issues requiring immediate attention
 - High-priority recommendations
 - Quality metrics summary
 
-#### Status Dashboard (`recipe-analysis-report/status-dashboard.md`)
-- Recipe progress and completion status
+#### Status Dashboard (`orchestration-analysis-report/status-dashboard.md`)
+- Orchestration progress and completion status
 - Persona completion tracking
 - Artifact status and timeline
-- Overall recipe health indicators
+- Overall orchestration health indicators
 
-#### Gap Analysis (`recipe-analysis-report/gap-analysis.md`)
+#### Gap Analysis (`orchestration-analysis-report/gap-analysis.md`)
 - Comparison of requirements vs actual review coverage
 - Identification of missing review areas
 - Recommendations for additional review work
 - Coverage improvement plan
 
-#### Quality Metrics (`recipe-analysis-report/quality-metrics.md`)
+#### Quality Metrics (`orchestration-analysis-report/quality-metrics.md`)
 - Comprehensive quality scores and metrics
 - Completeness scoring for each review area
 - Metrics comparison (current vs targets)
 - Quality improvement recommendations
 
-#### Risk Assessment (`recipe-analysis-report/risk-assessment.md`)
+#### Risk Assessment (`orchestration-analysis-report/risk-assessment.md`)
 - Technical, security, performance, and maintainability risks
 - Risk severity, probability, and impact assessment
 - Mitigation strategies for each risk
 - Risk prioritization matrix
 
-#### Prioritized Recommendations (`recipe-analysis-report/prioritized-recommendations.md`)
+#### Prioritized Recommendations (`orchestration-analysis-report/prioritized-recommendations.md`)
 - Recommendations prioritized by impact, effort, and risk
 - Implementation roadmaps for each priority level
 - Resource estimates and timelines
@@ -140,9 +140,9 @@ If you prefer to execute personas manually:
 
 ### Customization
 
-You can customize the recipe by:
+You can customize the orchestration by:
 - Modifying persona files in `personas/` to adjust review focus
-- Updating `artifacts/recipe-requirements.md` to change scope
+- Updating `artifacts/orchestration-requirements.md` to change scope
 - Adjusting severity thresholds and metrics in persona files
 - Adding additional review areas by creating new personas
 
@@ -152,14 +152,14 @@ You can customize the recipe by:
 - **Solution**: Ensure codebase files are accessible to the LLM, or provide code snippets in the conversation
 
 **Issue**: Missing artifacts after execution
-- **Solution**: Verify that all previous steps completed successfully. Check that output directories exist (`artifacts/` and `artifacts/recipe-analysis-report/`)
+- **Solution**: Verify that all previous steps completed successfully. Check that output directories exist (`artifacts/` and `artifacts/orchestration-analysis-report/`)
 
 **Issue**: Incomplete or low-quality artifacts
 - **Solution**: Re-execute the specific persona, ensuring all input files are read and instructions are followed completely
 
 ### Next Steps
 
-After executing the recipe:
+After executing the orchestration:
 
 1. **Review Findings**: Go through all artifacts to understand the current state
 2. **Prioritize Work**: Use the prioritized recommendations report to plan improvements
@@ -167,23 +167,23 @@ After executing the recipe:
 4. **Track Progress**: Use quality metrics as baseline and track improvements over time
 5. **Schedule Follow-up**: Plan regular reviews to maintain code quality
 
-## Recipe Structure
+## Orchestration Structure
 
 ```
 java-and-spring-boot-code-review/
 ├── README.md (this file)
-├── recipe-execution-guide.md
+├── orchestration-execution-guide.md
 ├── personas/
 │   ├── 01-code-quality-reviewer.md
 │   ├── 02-spring-boot-specialist.md
-│   ├── 03-recipe-manager.md
-│   └── 04-recipe-analyst.md
+│   ├── 03-orchestration-manager.md
+│   └── 04-orchestration-analyst.md
 └── artifacts/
-    ├── recipe-definition.md
-    ├── recipe-requirements.md
+    ├── orchestration-definition.md
+    ├── orchestration-requirements.md
     ├── code-quality-review.md (generated)
     ├── spring-boot-review.md (generated)
-    └── recipe-analysis-report/ (generated)
+    └── orchestration-analysis-report/ (generated)
         ├── project-summary.md
         ├── status-dashboard.md
         ├── gap-analysis.md
@@ -194,8 +194,8 @@ java-and-spring-boot-code-review/
 
 ## Support
 
-For issues or questions about this recipe:
-1. Review the `recipe-execution-guide.md` for detailed execution instructions
+For issues or questions about this orchestration:
+1. Review the `orchestration-execution-guide.md` for detailed execution instructions
 2. Check persona files in `personas/` for specific persona requirements
-3. Review `artifacts/recipe-definition.md` for recipe structure and scope
+3. Review `artifacts/orchestration-definition.md` for orchestration structure and scope
 

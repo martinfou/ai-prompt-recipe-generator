@@ -1,31 +1,31 @@
-# Recipe Execution Guide - Java and Spring Boot Code Review
+# Orchestration Guide - Java and Spring Boot Code Review
 
 ## Overview
 
-This guide provides instructions for an LLM to execute the Java and Spring Boot Code Review recipe. The recipe consists of 4 sequential steps executed by different personas. You must execute all steps in order, ensuring each persona completes their work before proceeding to the next step.
+This guide provides instructions for an LLM to execute the Java and Spring Boot Code Review orchestration. The orchestration consists of 4 sequential steps executed by different personas. You must execute all steps in order, ensuring each persona completes their work before proceeding to the next step.
 
-## Recipe Structure
+## Orchestration Structure
 
-- **Recipe Name**: Java and Spring Boot Code Review
+- **Orchestration Name**: Java and Spring Boot Code Review
 - **Total Steps**: 4
 - **Artifacts Location**: `artifacts/` folder (at the same level as `personas/`)
-- **Special Artifacts Location**: `artifacts/recipe-analysis-report/` subfolder (for Recipe Manager and Recipe Analyst outputs)
+- **Special Artifacts Location**: `artifacts/orchestration-analysis-report/` subfolder (for Orchestrator and Analyst outputs)
 
 ## Execution Instructions
 
 ### Prerequisites
 
 Before starting execution, verify:
-1. You are in the recipe directory: `recipes/java-and-spring-boot-code-review/`
+1. You are in the orchestration directory: `orchestrations/java-and-spring-boot-code-review/`
 2. The following files exist:
-   - `artifacts/recipe-definition.md`
-   - `artifacts/recipe-requirements.md`
+   - `artifacts/orchestration-definition.md`
+   - `artifacts/orchestration-requirements.md`
    - `personas/01-code-quality-reviewer.md`
    - `personas/02-spring-boot-specialist.md`
-   - `personas/03-recipe-manager.md`
-   - `personas/04-recipe-analyst.md`
+   - `personas/03-orchestration-manager.md`
+   - `personas/04-orchestration-analyst.md`
 3. The `artifacts/` directory exists
-4. The `artifacts/recipe-analysis-report/` subdirectory exists (create it if it doesn't)
+4. The `artifacts/orchestration-analysis-report/` subdirectory exists (create it if it doesn't)
 
 ### Step 1: Execute Code Quality Reviewer
 
@@ -36,8 +36,8 @@ Before starting execution, verify:
 **Instructions**:
 1. Read the persona file: `personas/01-code-quality-reviewer.md`
 2. Read the required input files:
-   - `artifacts/recipe-definition.md`
-   - `artifacts/recipe-requirements.md`
+   - `artifacts/orchestration-definition.md`
+   - `artifacts/orchestration-requirements.md`
 3. Execute the persona's instructions as specified in the persona file
 4. Analyze the Java codebase for code quality, SOLID principles, design patterns, and maintainability
 5. Create the output artifact: `artifacts/code-quality-review.md`
@@ -60,8 +60,8 @@ Before starting execution, verify:
 **Instructions**:
 1. Read the persona file: `personas/02-spring-boot-specialist.md`
 2. Read the required input files:
-   - `artifacts/recipe-definition.md`
-   - `artifacts/recipe-requirements.md`
+   - `artifacts/orchestration-definition.md`
+   - `artifacts/orchestration-requirements.md`
 3. Execute the persona's instructions as specified in the persona file
 4. Analyze Spring Boot-specific implementations:
    - Dependency injection patterns
@@ -81,51 +81,51 @@ Before starting execution, verify:
 
 **Verification**: Before proceeding, verify that `artifacts/spring-boot-review.md` exists and contains comprehensive Spring Boot analysis.
 
-### Step 3: Execute Recipe Manager
+### Step 3: Execute Orchestrator
 
-**Persona**: Recipe Manager  
-**Persona File**: `personas/03-recipe-manager.md`  
+**Persona**: Orchestrator  
+**Persona File**: `personas/03-orchestration-manager.md`  
 **Expected Outputs**: 
-- `artifacts/recipe-analysis-report/project-summary.md`
-- `artifacts/recipe-analysis-report/status-dashboard.md`
+- `artifacts/orchestration-analysis-report/project-summary.md`
+- `artifacts/orchestration-analysis-report/status-dashboard.md`
 
 **Instructions**:
-1. Read the persona file: `personas/03-recipe-manager.md`
+1. Read the persona file: `personas/03-orchestration-manager.md`
 2. Read the required input files:
-   - `artifacts/recipe-definition.md`
+   - `artifacts/orchestration-definition.md`
    - `artifacts/code-quality-review.md` (from Step 1)
    - `artifacts/spring-boot-review.md` (from Step 2)
 3. Execute the persona's instructions as specified in the persona file
 4. Verify completion status of previous personas (Steps 1 and 2)
 5. Extract key findings from both review reports
-6. Create the project summary: `artifacts/recipe-analysis-report/project-summary.md`
+6. Create the project summary: `artifacts/orchestration-analysis-report/project-summary.md`
    - Include: Executive Overview, Overall Assessment, Key Findings Summary, Critical Issues, High-Priority Recommendations, Quality Metrics Summary, Next Steps
-7. Create the status dashboard: `artifacts/recipe-analysis-report/status-dashboard.md`
-   - Include: Recipe Progress Overview, Persona Completion Status, Artifact Status, Timeline Tracking, Blockers, Overall Recipe Health
+7. Create the status dashboard: `artifacts/orchestration-analysis-report/status-dashboard.md`
+   - Include: Orchestration Progress Overview, Persona Completion Status, Artifact Status, Timeline Tracking, Blockers, Overall Orchestration Health
 
-**Verification**: Before proceeding, verify that both output artifacts exist in `artifacts/recipe-analysis-report/`:
-- `artifacts/recipe-analysis-report/project-summary.md`
-- `artifacts/recipe-analysis-report/status-dashboard.md`
+**Verification**: Before proceeding, verify that both output artifacts exist in `artifacts/orchestration-analysis-report/`:
+- `artifacts/orchestration-analysis-report/project-summary.md`
+- `artifacts/orchestration-analysis-report/status-dashboard.md`
 
-### Step 4: Execute Recipe Analyst
+### Step 4: Execute Analyst
 
-**Persona**: Recipe Analyst  
-**Persona File**: `personas/04-recipe-analyst.md`  
+**Persona**: Analyst  
+**Persona File**: `personas/04-orchestration-analyst.md`  
 **Expected Outputs**:
-- `artifacts/recipe-analysis-report/gap-analysis.md`
-- `artifacts/recipe-analysis-report/quality-metrics.md`
-- `artifacts/recipe-analysis-report/risk-assessment.md`
-- `artifacts/recipe-analysis-report/prioritized-recommendations.md`
+- `artifacts/orchestration-analysis-report/gap-analysis.md`
+- `artifacts/orchestration-analysis-report/quality-metrics.md`
+- `artifacts/orchestration-analysis-report/risk-assessment.md`
+- `artifacts/orchestration-analysis-report/prioritized-recommendations.md`
 
 **Instructions**:
-1. Read the persona file: `personas/04-recipe-analyst.md`
+1. Read the persona file: `personas/04-orchestration-analyst.md`
 2. Read ALL required input files:
-   - `artifacts/recipe-definition.md`
-   - `artifacts/recipe-requirements.md`
+   - `artifacts/orchestration-definition.md`
+   - `artifacts/orchestration-requirements.md`
    - `artifacts/code-quality-review.md` (from Step 1)
    - `artifacts/spring-boot-review.md` (from Step 2)
-   - `artifacts/recipe-analysis-report/project-summary.md` (from Step 3)
-   - `artifacts/recipe-analysis-report/status-dashboard.md` (from Step 3)
+   - `artifacts/orchestration-analysis-report/project-summary.md` (from Step 3)
+   - `artifacts/orchestration-analysis-report/status-dashboard.md` (from Step 3)
 3. Execute the persona's instructions as specified in the persona file
 4. Perform comprehensive analysis:
    - Identify contradictions and inconsistencies across artifacts
@@ -134,17 +134,17 @@ Before starting execution, verify:
    - Create quality metrics
    - Generate risk assessment
    - Create prioritized recommendations
-5. Create all four output artifacts in `artifacts/recipe-analysis-report/`:
-   - `artifacts/recipe-analysis-report/gap-analysis.md` - Gap analysis identifying missing review areas
-   - `artifacts/recipe-analysis-report/quality-metrics.md` - Quality metrics and completeness scoring
-   - `artifacts/recipe-analysis-report/risk-assessment.md` - Risk assessment with mitigation strategies
-   - `artifacts/recipe-analysis-report/prioritized-recommendations.md` - Prioritized recommendations with implementation roadmaps
+5. Create all four output artifacts in `artifacts/orchestration-analysis-report/`:
+   - `artifacts/orchestration-analysis-report/gap-analysis.md` - Gap analysis identifying missing review areas
+   - `artifacts/orchestration-analysis-report/quality-metrics.md` - Quality metrics and completeness scoring
+   - `artifacts/orchestration-analysis-report/risk-assessment.md` - Risk assessment with mitigation strategies
+   - `artifacts/orchestration-analysis-report/prioritized-recommendations.md` - Prioritized recommendations with implementation roadmaps
 
-**Verification**: Verify that all four output artifacts exist in `artifacts/recipe-analysis-report/`:
-- `artifacts/recipe-analysis-report/gap-analysis.md`
-- `artifacts/recipe-analysis-report/quality-metrics.md`
-- `artifacts/recipe-analysis-report/risk-assessment.md`
-- `artifacts/recipe-analysis-report/prioritized-recommendations.md`
+**Verification**: Verify that all four output artifacts exist in `artifacts/orchestration-analysis-report/`:
+- `artifacts/orchestration-analysis-report/gap-analysis.md`
+- `artifacts/orchestration-analysis-report/quality-metrics.md`
+- `artifacts/orchestration-analysis-report/risk-assessment.md`
+- `artifacts/orchestration-analysis-report/prioritized-recommendations.md`
 
 ## Execution Rules
 
@@ -158,9 +158,9 @@ Before starting execution, verify:
 
 5. **Output Location**: 
    - Standard personas (Code Quality Reviewer, Spring Boot Specialist): Write outputs to `artifacts/` folder
-   - Recipe Manager and Recipe Analyst: Write outputs to `artifacts/recipe-analysis-report/` subfolder
+   - Orchestrator and Analyst: Write outputs to `artifacts/orchestration-analysis-report/` subfolder
 
-6. **File Paths**: Always use relative paths from the recipe directory. Never use absolute paths or root-relative paths.
+6. **File Paths**: Always use relative paths from the orchestration directory. Never use absolute paths or root-relative paths.
 
 7. **Artifact Quality**: Ensure all artifacts are comprehensive, well-structured, and contain the expected content as specified in persona files.
 
@@ -172,11 +172,11 @@ After completing all 4 steps, verify the complete artifact structure:
 
 ```
 artifacts/
-├── recipe-definition.md
-├── recipe-requirements.md
+├── orchestration-definition.md
+├── orchestration-requirements.md
 ├── code-quality-review.md
 ├── spring-boot-review.md
-└── recipe-analysis-report/
+└── orchestration-analysis-report/
     ├── project-summary.md
     ├── status-dashboard.md
     ├── gap-analysis.md
@@ -187,7 +187,7 @@ artifacts/
 
 ## User Instructions
 
-**For Users**: To execute this recipe, ask your LLM to "Execute the recipe execution guide in `recipes/java-and-spring-boot-code-review/recipe-execution-guide.md`". The LLM will automatically execute all personas in the correct sequence and generate all required artifacts. You do not need to manually run each persona - the execution guide handles the complete workflow.
+**For Users**: To execute this orchestration, ask your LLM to "Execute the orchestration execution guide in `orchestrations/java-and-spring-boot-code-review/orchestration-execution-guide.md`". The LLM will automatically execute all personas in the correct sequence and generate all required artifacts. You do not need to manually run each persona - the execution guide handles the complete workflow.
 
 ## Troubleshooting
 
@@ -196,13 +196,13 @@ If execution fails at any step:
 1. **Check Input Files**: Verify that all required input files for the current step exist
 2. **Check Previous Steps**: Ensure all previous steps completed successfully and produced their outputs
 3. **Read Persona File**: Re-read the persona file to ensure you understand all requirements
-4. **Verify Output Location**: Ensure you're writing to the correct directory (`artifacts/` or `artifacts/recipe-analysis-report/`)
-5. **Check File Paths**: Verify all file paths are relative to the recipe directory
+4. **Verify Output Location**: Ensure you're writing to the correct directory (`artifacts/` or `artifacts/orchestration-analysis-report/`)
+5. **Check File Paths**: Verify all file paths are relative to the orchestration directory
 
 ## Notes
 
-- This recipe assumes you have access to the Java and Spring Boot codebase to review
-- The recipe focuses on code quality and Spring Boot best practices
+- This orchestration assumes you have access to the Java and Spring Boot codebase to review
+- The orchestration focuses on code quality and Spring Boot best practices
 - Security, performance, testing, and other areas may be identified as gaps in the gap analysis
 - All artifacts are markdown files for easy version control and readability
 

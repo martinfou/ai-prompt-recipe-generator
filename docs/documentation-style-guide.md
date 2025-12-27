@@ -55,7 +55,7 @@ And here's more text.
 - Use backticks for file paths: `` `path/to/file.md` ``
 - Use backticks for directory names: `` `directory-name/` ``
 - Use backticks for persona names: `` `Persona Name` ``
-- Use backticks for recipe names: `` `recipe-name` ``
+- Use backticks for orchestration names: `` `orchestration-name` ``
 
 ## Tables
 

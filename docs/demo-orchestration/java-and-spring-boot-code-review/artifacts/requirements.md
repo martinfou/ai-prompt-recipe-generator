@@ -1,14 +1,14 @@
-# Recipe Requirements
+# Orchestration Requirements
 
-## Initial Recipe Description
+## Initial Orchestration Description
 
-The user wants to create a recipe to perform Java and Spring Boot code review.
+The user wants to create a orchestration to perform Java and Spring Boot code review.
 
 ## Enhanced Requirements (Proposed Improvements)
 
 ### Scope Clarification
 
-The recipe should perform comprehensive code review for Java and Spring Boot applications, covering:
+The orchestration should perform comprehensive code review for Java and Spring Boot applications, covering:
 
 1. **Code Quality & Best Practices**
    - Java coding standards and conventions
@@ -77,7 +77,7 @@ The recipe should perform comprehensive code review for Java and Spring Boot app
 
 ### Expected Outputs
 
-The recipe should produce:
+The orchestration should produce:
 - Comprehensive code review report with findings categorized by severity
 - Actionable recommendations for each identified issue
 - Best practices suggestions
@@ -98,9 +98,9 @@ The following 4 personas are proposed to accomplish the Java and Spring Boot cod
 
 2. **Spring Boot Specialist**: Analyzes Spring Boot-specific implementations including dependency injection patterns, configuration management, annotation usage, and Spring Boot conventions. Reviews actuator setup and monitoring configuration.
 
-3. **Recipe Manager** (coordination focus): Ensures all personas complete their work successfully. Tracks completion status and deadlines. Creates a short summary report that compiles the main information from each artifact generated. Generates a project status dashboard showing overall recipe progress. Coordinates communication between personas. Generates all artifacts in the `recipe-analysis-report/` folder.
+3. **Orchestrator** (coordination focus): Ensures all personas complete their work successfully. Tracks completion status and deadlines. Creates a short summary report that compiles the main information from each artifact generated. Generates a project status dashboard showing overall orchestration progress. Coordinates communication between personas. Generates all artifacts in the `orchestration-analysis-report/` folder.
 
-4. **Recipe Analyst** (analysis focus): Analyzes all artifacts and creates a comprehensive report that identifies contradictions between artifacts. Identifies trends and insights across all generated artifacts. Performs gap analysis to identify missing elements or unaddressed requirements. Creates quality metrics and completeness scoring for all artifacts. Generates risk assessment reports with mitigation strategies. Produces prioritized recommendations with implementation roadmaps. Generates all artifacts in the `recipe-analysis-report/` folder.
+4. **Analyst** (analysis focus): Analyzes all artifacts and creates a comprehensive report that identifies contradictions between artifacts. Identifies trends and insights across all generated artifacts. Performs gap analysis to identify missing elements or unaddressed requirements. Creates quality metrics and completeness scoring for all artifacts. Generates risk assessment reports with mitigation strategies. Produces prioritized recommendations with implementation roadmaps. Generates all artifacts in the `orchestration-analysis-report/` folder.
 
 **Note**: If these personas do not fully address your needs, you can add additional personas to the list.
 

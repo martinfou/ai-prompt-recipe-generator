@@ -1,10 +1,10 @@
 # Troubleshooting Guide
 
-This guide helps you resolve common issues when generating and executing recipes.
+This guide helps you resolve common issues when generating and executing orchestrations.
 
 ## Table of Contents
 
-- [Recipe Generation Issues](#recipe-generation-issues)
+- [Orchestration Generation Issues](#orchestration-generation-issues)
 - [File Location Problems](#file-location-problems)
 - [Persona Execution Issues](#persona-execution-issues)
 - [Validation Errors](#validation-errors)
@@ -13,21 +13,21 @@ This guide helps you resolve common issues when generating and executing recipes
 
 ---
 
-## Recipe Generation Issues
+## Orchestration Generation Issues
 
-### Problem: Recipe definition validation fails
+### Problem: Orchestration definition validation fails
 
 **Symptoms**: 
-- AI assistant reports validation errors when creating recipe definition
+- AI assistant reports validation errors when creating orchestration definition
 - Persona names don't match between sections
-- Missing required personas (Recipe Manager, Recipe Analyst)
+- Missing required personas (Orchestrator, Analyst)
 
 **Solutions**:
 1. **Persona name mismatches**: Ensure persona names match exactly (case-sensitive) between the Personas section and Sequence section
    - Check: "Senior Architect" vs "Senior architect" (different capitalization)
    - Fix: Use consistent capitalization throughout
 
-2. **Missing default personas**: Always include Recipe Manager and Recipe Analyst unless explicitly excluded
+2. **Missing default personas**: Always include Orchestrator and Analyst unless explicitly excluded
    - Check: Review the Personas section for both personas
    - Fix: Add them if missing, or explicitly note their exclusion
 
@@ -39,34 +39,34 @@ This guide helps you resolve common issues when generating and executing recipes
    - Check: Step 1 shouldn't need output from Step 5
    - Fix: Reorder steps so dependencies flow forward
 
-**Prevention**: Use the Quality Assurance Checklist in `templates/recipe-definition-template.md` before finalizing.
+**Prevention**: Use the Quality Assurance Checklist in `templates/orchestration-definition-template.md` before finalizing.
 
 ---
 
 ### Problem: Files remain in root directory after Step 3
 
 **Symptoms**:
-- `recipe-requirements.md` or `recipe-definition.md` still exist in root directory
+- `orchestration-requirements.md` or `orchestration-definition.md` still exist in root directory
 - AI assistant reports files in wrong location
 
 **Solutions**:
 1. **Manual cleanup**: Delete files from root directory
    ```bash
-   rm recipe-requirements.md recipe-definition.md
+   rm orchestration-requirements.md orchestration-definition.md
    ```
 
-2. **Verify correct location**: Ensure files are in `recipes/<recipe-name>/artifacts/`
+2. **Verify correct location**: Ensure files are in `orchestrations/<orchestration-name>/artifacts/`
    ```bash
-   ls recipes/<recipe-name>/artifacts/
+   ls orchestrations/<orchestration-name>/artifacts/
    ```
 
 3. **Re-run Step 3**: If files are missing from artifacts folder, move them manually
    ```bash
-   mv recipe-requirements.md recipes/<recipe-name>/artifacts/
-   mv recipe-definition.md recipes/<recipe-name>/artifacts/
+   mv orchestration-requirements.md orchestrations/<orchestration-name>/artifacts/
+   mv orchestration-definition.md orchestrations/<orchestration-name>/artifacts/
    ```
 
-**Prevention**: Always verify the cleanup checklist in Step 3 of `recipe-guide.md` before proceeding.
+**Prevention**: Always verify the cleanup checklist in Step 3 of `orchestration-guide.md` before proceeding.
 
 ---
 
@@ -79,17 +79,17 @@ This guide helps you resolve common issues when generating and executing recipes
 - Persona references wrong file paths
 
 **Solutions**:
-1. **Check file paths**: All paths must be relative to recipe directory, not root
-   - ❌ Wrong: `../recipe-definition.md` or `/recipe-definition.md`
-   - ✅ Correct: `artifacts/recipe-definition.md`
+1. **Check file paths**: All paths must be relative to orchestration directory, not root
+   - ❌ Wrong: `../orchestration-definition.md` or `/orchestration-definition.md`
+   - ✅ Correct: `artifacts/orchestration-definition.md`
 
 2. **Verify file exists**: Check that the file actually exists in the artifacts folder
    ```bash
-   ls recipes/<recipe-name>/artifacts/
+   ls orchestrations/<orchestration-name>/artifacts/
    ```
 
 3. **Check file naming**: Ensure exact filename match (case-sensitive)
-   - Check: `recipe-definition.md` vs `Recipe-Definition.md`
+   - Check: `orchestration-definition.md` vs `Orchestration-Definition.md`
    - Fix: Use exact filename as specified in persona inputs
 
 4. **Previous persona completion**: Ensure the previous persona has completed and generated the required artifact
@@ -101,27 +101,27 @@ This guide helps you resolve common issues when generating and executing recipes
 ### Problem: Artifacts written to wrong location
 
 **Symptoms**:
-- Recipe Manager or Recipe Analyst artifacts in wrong folder
-- Standard persona artifacts in recipe-analysis-report folder
+- Orchestrator or Analyst artifacts in wrong folder
+- Standard persona artifacts in orchestration-analysis-report folder
 
 **Solutions**:
-1. **Recipe Manager/Analyst artifacts**: Must go to `artifacts/recipe-analysis-report/`
+1. **Orchestrator/Analyst artifacts**: Must go to `artifacts/orchestration-analysis-report/`
    - Check: Verify persona file specifies correct output path
-   - Fix: Update persona file to use `artifacts/recipe-analysis-report/<filename>.md`
+   - Fix: Update persona file to use `artifacts/orchestration-analysis-report/<filename>.md`
 
 2. **Standard persona artifacts**: Must go directly to `artifacts/`
-   - Check: Verify persona file doesn't reference recipe-analysis-report
+   - Check: Verify persona file doesn't reference orchestration-analysis-report
    - Fix: Update persona file to use `artifacts/<filename>.md`
 
 3. **Move misplaced files**: If files are in wrong location, move them
    ```bash
    # Move to correct location
-   mv artifacts/wrong-file.md artifacts/recipe-analysis-report/
+   mv artifacts/wrong-file.md artifacts/orchestration-analysis-report/
    ```
 
 ---
 
-## Recipe Execution Issues
+## Orchestration Execution Issues
 
 ### Problem: Persona produces incomplete or low-quality output
 
@@ -159,29 +159,29 @@ This guide helps you resolve common issues when generating and executing recipes
 **Solutions**:
 1. **Verify input files**: Check that input artifacts exist and contain expected information
    ```bash
-   cat recipes/<recipe-name>/artifacts/<input-file>.md
+   cat orchestrations/<orchestration-name>/artifacts/<input-file>.md
    ```
 
-2. **Explicitly reference inputs**: When asking your LLM to execute the recipe, remind it to read the input files
-   - "Please read artifacts/recipe-definition.md first"
+2. **Explicitly reference inputs**: When asking your LLM to execute the orchestration, remind it to read the input files
+   - "Please read artifacts/orchestration-definition.md first"
    - "Use the information from artifacts/api-analysis.md"
 
 3. **Check persona instructions**: Verify persona file includes step to read input files
    - Review: First step should be "Read input files"
-   - Fix: Regenerate persona file if missing (via recipe-guide.md Step 4)
+   - Fix: Regenerate persona file if missing (via orchestration-guide.md Step 4)
 
 ---
 
 ## Validation Errors
 
-### Problem: Recipe definition doesn't pass validation checklist
+### Problem: Orchestration definition doesn't pass validation checklist
 
 **Symptoms**:
 - Quality Assurance Checklist items fail
 - Inconsistent persona names or missing dependencies
 
 **Solutions**:
-1. **Use the checklist**: Go through every item in `templates/recipe-definition-template.md` Quality Assurance Checklist
+1. **Use the checklist**: Go through every item in `templates/orchestration-definition-template.md` Quality Assurance Checklist
    - Completeness Checks
    - Consistency Checks
    - Logic and Dependency Checks
@@ -193,20 +193,20 @@ This guide helps you resolve common issues when generating and executing recipes
    - **Vague steps**: Make steps more specific with clear actions and outputs
    - **Circular dependencies**: Reorder steps to fix dependency chain
 
-3. **Get AI assistant help**: Ask AI assistant to review recipe definition against checklist
-   - "Please validate this recipe definition against the Quality Assurance Checklist"
-   - "Identify any validation errors in this recipe definition"
+3. **Get AI assistant help**: Ask AI assistant to review orchestration definition against checklist
+   - "Please validate this orchestration definition against the Quality Assurance Checklist"
+   - "Identify any validation errors in this orchestration definition"
 
 ---
 
 ### Problem: Persona generation validation fails
 
 **Symptoms**:
-- Persona files don't match recipe definition
+- Persona files don't match orchestration definition
 - Missing personas or incorrect numbering
 
 **Solutions**:
-1. **Verify recipe definition**: Ensure recipe definition is complete and valid first
+1. **Verify orchestration definition**: Ensure orchestration definition is complete and valid first
    - Check: All personas listed in Personas section
    - Check: All personas appear in Sequence steps
 
@@ -215,7 +215,7 @@ This guide helps you resolve common issues when generating and executing recipes
    - Fix: Renumber persona files if incorrect
 
 3. **Verify persona completeness**: Each persona file should have:
-   - Front-matter block (Persona Name, Recipe Name, Step #, Goal, Inputs, Outputs)
+   - Front-matter block (Persona Name, Orchestration Name, Step #, Goal, Inputs, Outputs)
    - All CRISPE sections (Context, Role, Instructions, Style, Parameters, Examples)
    - Definition of Done checklist
 
@@ -257,7 +257,7 @@ This guide helps you resolve common issues when generating and executing recipes
 
 2. **Standardize manually**: If style guide doesn't exist, create one and ask LLM to re-execute
    - Create: `artifacts/style-guide.md` with formatting rules
-   - Re-execute: Ask your LLM to execute the recipe again with style guide reference
+   - Re-execute: Ask your LLM to execute the orchestration again with style guide reference
 
 3. **Post-processing**: Manually standardize formatting after generation
    - Use find-and-replace for common inconsistencies
@@ -276,17 +276,17 @@ This guide helps you resolve common issues when generating and executing recipes
 
 ### Additional Resources
 
-- **Recipe Guide**: `recipe-guide.md` - Step-by-step process for generating recipes
-- **Templates**: `templates/` - Reference templates for recipe definitions and personas
+- **Orchestration Guide**: `orchestration-guide.md` - Step-by-step process for generating orchestrations
+- **Templates**: `templates/` - Reference templates for orchestration definitions and personas
 - **Project Structure**: `docs/project-structure-reference.md` - Directory structure documentation
-- **Demo Recipe**: `docs/demo-recipe/java-and-spring-boot-code-review/` - Complete working example recipe
+- **Demo Orchestration**: `docs/demo-orchestration/java-and-spring-boot-code-review/` - Complete working example orchestration
 
 ### Still Having Issues?
 
-1. **Review the demo recipe**: Check `docs/demo-recipe/java-and-spring-boot-code-review/` for reference
+1. **Review the demo orchestration**: Check `docs/demo-orchestration/java-and-spring-boot-code-review/` for reference
 2. **Check validation checklists**: Use Quality Assurance Checklists in templates
 3. **Verify file structure**: Compare your structure to project structure reference
-4. **Re-read instructions**: Review `recipe-guide.md` for the specific step you're on
+4. **Re-read instructions**: Review `orchestration-guide.md` for the specific step you're on
 
 ---
 
@@ -294,19 +294,19 @@ This guide helps you resolve common issues when generating and executing recipes
 
 ```bash
 # Check if files are in root (should NOT exist)
-ls recipe-requirements.md recipe-definition.md
+ls orchestration-requirements.md orchestration-definition.md
 
-# Verify recipe structure
-ls -R recipes/<recipe-name>/
+# Verify orchestration structure
+ls -R orchestrations/<orchestration-name>/
 
 # Check artifacts folder
-ls recipes/<recipe-name>/artifacts/
+ls orchestrations/<orchestration-name>/artifacts/
 
 # Check persona files
-ls recipes/<recipe-name>/personas/
+ls orchestrations/<orchestration-name>/personas/
 
 # Verify analysis reports
-ls recipes/<recipe-name>/artifacts/recipe-analysis-report/
+ls orchestrations/<orchestration-name>/artifacts/orchestration-analysis-report/
 ```
 
 ---

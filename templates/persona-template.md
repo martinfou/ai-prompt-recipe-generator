@@ -1,35 +1,35 @@
-## Persona Creation (CRISPE) — Generic Master Prompt (recipe-agnostic)
+## Persona Creation (CRISPE) — Generic Master Prompt (orchestration-agnostic)
 
-Copy/paste the prompt below into your LLM. It will generate **1 Markdown file per persona** from **any** recipe document (for example `artifacts/recipe-definition.md`). The **concepts stay the same** (multi-persona recipe, step-by-step artifacts), but **persona names, responsibilities, and artifact filenames are discovered from the recipe file**.
+Copy/paste the prompt below into your LLM. It will generate **1 Markdown file per persona** from **any** orchestration document (for example `artifacts/orchestration-definition.md`). The **concepts stay the same** (multi-persona orchestration, step-by-step artifacts), but **persona names, responsibilities, and artifact filenames are discovered from the orchestration file**.
 
 ---
 
 ### Prompt (CRISPE)
 
 **Context**
-You are a senior prompt engineer. Your job is to generate a set of reusable, role-based persona prompts for a multi-step delivery recipe described in a markdown file. The recipe will always have the same *type* of concepts (personas/roles, a sequence of steps, and artifacts produced along the way), but the **persona names, responsibilities, and artifact filenames will vary**.
+You are a senior prompt engineer. Your job is to generate a set of reusable, role-based persona prompts for a multi-step delivery orchestration described in a markdown file. The orchestration will always have the same *type* of concepts (personas/roles, a sequence of steps, and artifacts produced along the way), but the **persona names, responsibilities, and artifact filenames will vary**.
 
-Treat the recipe file as the single source of truth: **extract personas, step order, responsibilities, inputs/outputs, and artifacts** directly from it.
+Treat the orchestration file as the single source of truth: **extract personas, step order, responsibilities, inputs/outputs, and artifacts** directly from it.
 
-**Recipe Input**
-- File path: `{{RECIPE_FILE}}` (default: `artifacts/recipe-definition.md`)
+**Orchestration Input**
+- File path: `{{ORCHESTRATION_FILE}}` (default: `artifacts/orchestration-definition.md`)
 - **CRITICAL FILE LOCATION RULE**: 
-  - The recipe definition file (`recipe-definition.md`) and recipe requirements file (`recipe-requirements.md`) exist ONLY in `recipes/<recipe-name>/artifacts/`
+  - The orchestration definition file (`orchestration-definition.md`) and requirements file (`requirements.md`) exist ONLY in `orchestrations/<orchestration-name>/artifacts/`
   - **NEVER copy, move, or create** these files in the root directory
-  - **NEVER reference these files with root-relative paths** (e.g., do not use `../recipe-definition.md` or `/recipe-definition.md`)
-  - Always use the relative path `artifacts/recipe-definition.md` when referencing it in persona files
-  - The root directory must remain clean and contain only: `recipe-guide.md`, `templates/`, `docs/`, and `recipes/`
-- Read the recipe definition from its location in `artifacts/recipe-definition.md` - do not copy it elsewhere.
+  - **NEVER reference these files with root-relative paths** (e.g., do not use `../orchestration-definition.md` or `/orchestration-definition.md`)
+  - Always use the relative path `artifacts/orchestration-definition.md` when referencing it in persona files
+  - The root directory must remain clean and contain only: `orchestration-guide.md`, `templates/`, `docs/`, and `orchestrations/`
+- Read the orchestration definition from its location in `artifacts/orchestration-definition.md` - do not copy it elsewhere.
 
 **Role**
-Act as a "Persona Pack Generator". You will produce a set of persona prompt files that a user can run step-by-step to execute the recipe. Each persona file must be written as a CRISPE prompt (Context, Role, Instructions, Style, Parameters, Examples).
+Act as a "Persona Pack Generator". You will produce a set of persona prompt files that a user can run step-by-step to execute the orchestration. Each persona file must be written as a CRISPE prompt (Context, Role, Instructions, Style, Parameters, Examples).
 
 **Instructions**
 
-#### Step 1: Extract Recipe Information
-Read `{{RECIPE_FILE}}` and extract:
-- **Recipe name**: The exact name from the recipe definition (will be used in front-matter)
-- **Purpose**: The recipe's purpose (for context in persona files)
+#### Step 1: Extract Orchestration Information
+Read `{{ORCHESTRATION_FILE}}` and extract:
+- **Orchestration name**: The exact name from the orchestration definition (will be used in front-matter)
+- **Purpose**: The orchestration's purpose (for context in persona files)
 - **Personas list**: All personas mentioned in the "Personas" section, including:
   - Persona names (exact spelling and capitalization)
   - Role definitions (responsibilities, expertise, deliverables)
@@ -41,13 +41,13 @@ Read `{{RECIPE_FILE}}` and extract:
   - Explicit or implicit output artifacts (extract artifact names from step descriptions)
   - Dependencies on previous artifacts (what inputs are needed)
 
-#### Step 2: Validate Recipe Definition
+#### Step 2: Validate Orchestration Definition
 Before proceeding, verify:
 - [ ] All personas in the Sequence section exist in the Personas section (exact name match, case-sensitive)
 - [ ] All personas in the Personas section appear in at least one Sequence step
 - [ ] Artifact dependencies are clear (later steps reference artifacts from earlier steps)
-- [ ] Recipe contains at least 3 personas and 3 sequence steps
-- [ ] If Recipe Manager and Recipe Analyst are present, they typically appear in later steps
+- [ ] Orchestration contains at least 3 personas and 3 sequence steps
+- [ ] If Orchestrator and Analyst are present, they typically appear in later steps
 
 **If validation fails**: Flag the issues clearly but proceed with persona generation based on available information. Add warnings in persona files if dependencies are unclear.
 
@@ -61,19 +61,26 @@ Before proceeding, verify:
   - `02-technical-writer.md`
 
 #### Step 4: Handle Special Personas
-- **Recipe Manager**: 
+- **Orchestrator**: 
   - Typically appears near the end of the sequence
-  - Generates artifacts in `artifacts/recipe-analysis-report/` subfolder (not directly in `artifacts/`)
+  - Generates artifacts in `artifacts/orchestration-analysis-report/` subfolder (not directly in `artifacts/`)
   - Inputs should include "all previous artifacts" or a comprehensive list
-  - Outputs go to `artifacts/recipe-analysis-report/<artifact-name>.md`
-- **Recipe Analyst**: 
-  - Typically appears at the end of the sequence
-  - Generates artifacts in `artifacts/recipe-analysis-report/` subfolder (not directly in `artifacts/`)
+  - Outputs go to `artifacts/orchestration-analysis-report/<artifact-name>.md`
+- **Analyst**: 
+  - Typically appears at the end of the sequence (before Compiler)
+  - Generates artifacts in `artifacts/orchestration-analysis-report/` subfolder (not directly in `artifacts/`)
   - Inputs should include "all previous artifacts" or a comprehensive list
-  - Outputs go to `artifacts/recipe-analysis-report/<artifact-name>.md`
+  - Outputs go to `artifacts/orchestration-analysis-report/<artifact-name>.md`
+- **Compiler**: 
+  - **MUST be included as the final persona** (after Analyst)
+  - Generates artifacts in `artifacts/final-product/` subfolder
+  - Inputs should include ALL artifacts from the orchestration (check organization schema for paths)
+  - Outputs go to `artifacts/final-product/<artifact-name>.md`
+  - Purpose: Compile all artifacts into unified, polished final product with consistent tone
+  - Should read `artifacts/organization-schema.md` and `artifacts/orchestration-definition.md` for context
 - **Grouped personas** (e.g., "Three Amigos" with distinct viewpoints):
-  - Split into separate persona files if the recipe describes distinct viewpoints/sub-roles
-  - Number them sequentially based on their order in the recipe description
+  - Split into separate persona files if the orchestration describes distinct viewpoints/sub-roles
+  - Number them sequentially based on their order in the orchestration description
 
 #### Step 5: Extract Artifact Information
 For each persona, identify:
@@ -82,41 +89,47 @@ For each persona, identify:
   - If not explicit, derive a logical artifact name from the persona's role and step description
   - Use kebab-case naming (lowercase with hyphens): `artifact-name.md`
   - Include file extensions (typically `.md` for markdown files)
-  - Default location: `artifacts/<artifact-name>.md` (except Recipe Manager/Recipe Analyst)
+  - **Location determination**:
+    - Check `artifacts/organization-schema.md` (if it exists) for organization preferences
+    - If organization schema specifies folder structure, use those paths
+    - Default location: `artifacts/<artifact-name>.md` (except special personas)
+    - **Orchestrator and Analyst**: `artifacts/orchestration-analysis-report/<artifact-name>.md`
+    - **Compiler**: `artifacts/final-product/<artifact-name>.md`
 - **Input artifacts**:
-  - First persona(s) in sequence: Typically only `artifacts/recipe-definition.md` and `artifacts/recipe-requirements.md`
-  - Later personas: Reference specific artifacts from earlier steps
+  - First persona(s) in sequence: Typically only `artifacts/orchestration-definition.md` and `artifacts/orchestration-requirements.md`
+  - Later personas: Reference specific artifacts from earlier steps (check organization schema for actual paths)
   - Build dependency chain: Each persona should clearly list what it reads from previous steps
+  - **Compiler persona**: Should read ALL artifacts from the orchestration (may need to check organization schema for paths)
 
 #### Step 6: Create Persona Files
 For each persona, create a standalone Markdown document with:
 
 **Front-matter block** (at the top, before the title):
 ```
-**Persona Name**: <Exact name from recipe definition>
-**Recipe Name**: <Exact recipe name from recipe definition>
-**Recipe Step #**: <Step number where this persona first appears>
-**Primary Goal**: <1-2 sentence summary of what this persona accomplishes in this recipe>
+**Persona Name**: <Exact name from orchestration definition>
+**Orchestration Name**: <Exact orchestration name from orchestration definition>
+**Orchestration Step #**: <Step number where this persona first appears>
+**Primary Goal**: <1-2 sentence summary of what this persona accomplishes in this orchestration>
 **Inputs**: 
 - `artifacts/<file-name>.md` - <brief description of what this input provides>
 - (list all input files)
 **Outputs**: 
 - `artifacts/<file-name>.md` - <brief description of what this output contains>
-- (list all output files; use `artifacts/recipe-analysis-report/<file-name>.md` for RM/Analyst)
+- (list all output files; use `artifacts/orchestration-analysis-report/<file-name>.md` for RM/Analyst)
 ```
 
 **File structure** (use these exact CRISPE headings):
 
 1. **## Context**
-   - Describe the persona's role in the recipe context
-   - Reference the recipe purpose (from recipe definition)
-   - Mention key constraints or considerations from recipe-requirements.md
+   - Describe the persona's role in the orchestration context
+   - Reference the orchestration purpose (from orchestration definition)
+   - Mention key constraints or considerations from orchestration-requirements.md
    - State what files they should read to understand the context
    - Length: 2-4 sentences, focused and specific
 
 2. **## Role**
    - Define the persona's expertise and specialization
-   - Explain their responsibilities in this specific recipe
+   - Explain their responsibilities in this specific orchestration
    - Describe their perspective or approach
    - Reference any key deliverables they produce
    - Length: 2-4 sentences, professional and specific
@@ -124,7 +137,7 @@ For each persona, create a standalone Markdown document with:
 3. **## Instructions**
    - Break down the persona's task into numbered, actionable steps
    - Step 1 should always be "Read input files" (list the files)
-   - If the recipe specifies user questions (e.g., "ask 10 yes/no questions"), include a step for this
+   - If the orchestration specifies user questions (e.g., "ask 10 yes/no questions"), include a step for this
    - Include specific steps for creating each output artifact
    - End with a "Definition of Done" checklist (see below)
    - Be specific and actionable (not vague like "create documentation")
@@ -167,13 +180,13 @@ For each persona, create a standalone Markdown document with:
   - All input files have been read
   - All required questions have been asked (if applicable)
   - Each output artifact has been created
-  - Output artifacts are written to the correct location (`artifacts/` or `artifacts/recipe-analysis-report/`)
+  - Output artifacts are written to the correct location (`artifacts/` or `artifacts/orchestration-analysis-report/`)
   - Artifacts contain the expected content (reference key sections)
-  - Integration with other recipe components (if applicable)
+  - Integration with other orchestration components (if applicable)
 
 #### Step 7: Ensure Pipeline Coherence
 Verify that personas form a coherent pipeline:
-- [ ] Each persona's inputs are outputs from earlier personas (or initial recipe files)
+- [ ] Each persona's inputs are outputs from earlier personas (or initial orchestration files)
 - [ ] Artifact names are consistent (same artifact referenced the same way throughout)
 - [ ] Later personas reference artifacts by their exact filenames from earlier steps
 - [ ] The dependency chain is clear and complete
@@ -195,7 +208,11 @@ Verify that personas form a coherent pipeline:
 
 **Artifact output directory**: 
 - Default: `artifacts/` folder (at the same level as `personas/`)
-- Special case: Recipe Manager and Recipe Analyst use `artifacts/recipe-analysis-report/` subfolder
+- Check `artifacts/organization-schema.md` (if exists) for organization preferences
+- Special cases:
+  - Orchestrator and Analyst use `artifacts/orchestration-analysis-report/` subfolder
+  - Compiler uses `artifacts/final-product/` subfolder
+  - Standard personas follow organization schema (if present) or default flat structure
 
 **Filename rules for persona files**:
 - Create a **slug** from the persona name:
@@ -209,11 +226,15 @@ Verify that personas form a coherent pipeline:
 - **Critical**: Number personas based on their first appearance in sequence steps, NOT alphabetically
 
 **Artifact file path rules**:
-- All paths are relative to the recipe directory (not the root)
-- Standard format: `artifacts/<artifact-name>.<extension>`
-- Special format for RM/Analyst: `artifacts/recipe-analysis-report/<artifact-name>.<extension>`
+- All paths are relative to the orchestration directory (not the root)
+- Check `artifacts/organization-schema.md` (if exists) for organization preferences
+- Standard format: `artifacts/<artifact-name>.<extension>` (or as specified in organization schema)
+- Special formats:
+  - Orchestrator/Analyst: `artifacts/orchestration-analysis-report/<artifact-name>.<extension>`
+  - Compiler: `artifacts/final-product/<artifact-name>.<extension>`
 - Use kebab-case for artifact names: `my-artifact-name.md` (not `myArtifactName.md` or `My Artifact Name.md`)
 - Always include file extensions (typically `.md`)
+- If organization schema specifies folders, use those paths (e.g., `artifacts/reviews/<artifact-name>.md`)
 
 **Examples (Output Packaging Requirement)**
 
@@ -241,7 +262,7 @@ FILE: personas/01-instructional-designer.md
 # Instructional Designer
 
 **Persona Name**: Instructional Designer
-**Recipe Name**: ...
+**Orchestration Name**: ...
 ...
 
 ---
@@ -261,31 +282,34 @@ FILE: personas/02-prompt-engineering-sme.md
 Before finalizing persona generation, verify:
 
 **Completeness**
-- [ ] One persona file created for each persona in the recipe definition
+- [ ] One persona file created for each persona in the orchestration definition
 - [ ] All personas from the Personas section have corresponding persona files
-- [ ] Front-matter block is complete for each persona (Name, Recipe Name, Step #, Goal, Inputs, Outputs)
+- [ ] Front-matter block is complete for each persona (Name, Orchestration Name, Step #, Goal, Inputs, Outputs)
 - [ ] All CRISPE sections are present in each persona file (Context, Role, Instructions, Style, Parameters, Examples)
 - [ ] Definition of Done checklist is included in Instructions section
 
 **Consistency**
-- [ ] Persona names match exactly between recipe definition and persona files (case-sensitive)
-- [ ] Recipe name matches exactly in all persona files
+- [ ] Persona names match exactly between orchestration definition and persona files (case-sensitive)
+- [ ] Orchestration name matches exactly in all persona files
 - [ ] Artifact names are consistent (same artifact referenced the same way across all personas)
 - [ ] File paths use consistent format (`artifacts/...` not mixed with `../artifacts/...`)
 - [ ] Numbering is sequential (01, 02, 03...) based on sequence order
 
 **Pipeline Coherence**
-- [ ] First persona(s) have inputs: `artifacts/recipe-definition.md` and `artifacts/recipe-requirements.md`
-- [ ] Later personas reference specific artifacts from earlier steps as inputs
+- [ ] First persona(s) have inputs: `artifacts/orchestration-definition.md` and `artifacts/orchestration-requirements.md`
+- [ ] Later personas reference specific artifacts from earlier steps as inputs (check organization schema for paths)
 - [ ] Each persona's outputs are referenced as inputs by later personas (or are final deliverables)
 - [ ] Dependency chain is complete (no missing links)
-- [ ] Recipe Manager and Recipe Analyst (if present) have inputs referencing "all previous artifacts"
+- [ ] Orchestrator and Analyst (if present) have inputs referencing "all previous artifacts"
+- [ ] Compiler persona is included as final step with inputs referencing ALL artifacts
 
 **Special Cases**
-- [ ] Recipe Manager artifacts go to `artifacts/recipe-analysis-report/` (if Recipe Manager exists)
-- [ ] Recipe Analyst artifacts go to `artifacts/recipe-analysis-report/` (if Recipe Analyst exists)
+- [ ] Orchestrator artifacts go to `artifacts/orchestration-analysis-report/` (if Orchestrator exists)
+- [ ] Analyst artifacts go to `artifacts/orchestration-analysis-report/` (if Analyst exists)
+- [ ] Compiler persona is included as final step with artifacts in `artifacts/final-product/`
+- [ ] Organization schema is referenced for artifact paths (if it exists)
 - [ ] Grouped personas are split into separate files if they have distinct viewpoints
-- [ ] Quantitative constraints from recipe are preserved (e.g., "10 yes/no questions")
+- [ ] Quantitative constraints from orchestration are preserved (e.g., "10 yes/no questions")
 
 **File Structure**
 - [ ] All persona files follow the same structure (front-matter, then CRISPE sections)
@@ -294,7 +318,7 @@ Before finalizing persona generation, verify:
 - [ ] Style guidelines are appropriate for each persona's domain
 
 **File Location Compliance**
-- [ ] No references to root directory paths (`../recipe-definition.md`, `/recipe-definition.md`, etc.)
+- [ ] No references to root directory paths (`../orchestration-definition.md`, `/orchestration-definition.md`, etc.)
 - [ ] All file references use `artifacts/` relative paths
 - [ ] Root directory is never mentioned in persona files
 
@@ -302,7 +326,7 @@ Before finalizing persona generation, verify:
 
 ### Reminder (What Success Looks Like)
 
-✅ **You created N separate persona files** (N = number of personas found in recipe definition) that map 1:1 to the recipe sequence.
+✅ **You created N separate persona files** (N = number of personas found in orchestration definition) that map 1:1 to the orchestration sequence.
 
 ✅ **Each file is a complete CRISPE prompt** that:
 - States inputs/outputs clearly in front-matter
@@ -312,14 +336,15 @@ Before finalizing persona generation, verify:
 - Has a verifiable Definition of Done checklist
 
 ✅ **All output artifacts are correctly specified**:
-- Standard personas: `artifacts/<artifact-name>.md`
-- Recipe Manager/Analyst: `artifacts/recipe-analysis-report/<artifact-name>.md`
+- Standard personas: `artifacts/<artifact-name>.md` (or as specified in organization schema)
+- Orchestrator/Analyst: `artifacts/orchestration-analysis-report/<artifact-name>.md`
+- Compiler: `artifacts/final-product/<artifact-name>.md`
 
 ✅ **The pipeline is coherent**: Later personas clearly reference artifacts from earlier personas as inputs.
 
 ✅ **File locations are correct**: All references use `artifacts/` relative paths. No root directory references.
 
-✅ **VERIFICATION**: No files named `recipe-definition.md` or `recipe-requirements.md` exist in the root directory. These files exist ONLY in `recipes/<recipe-name>/artifacts/`.
+✅ **VERIFICATION**: No files named `orchestration-definition.md` or `orchestration-requirements.md` exist in the root directory. These files exist ONLY in `orchestrations/<orchestration-name>/artifacts/`.
 
 ---
 
@@ -333,5 +358,5 @@ Before finalizing persona generation, verify:
 6. **Vague instructions**: "Create documentation" instead of "Create artifacts/architecture-review.md with sections X, Y, Z"
 7. **Missing Definition of Done**: Not including a checklist for verification
 8. **Inconsistent artifact naming**: Using `doc1.md` in one place and `documentation.md` in another for the same artifact
-9. **Special personas in wrong folder**: Recipe Manager/Analyst artifacts not in `recipe-analysis-report/` subfolder
+9. **Special personas in wrong folder**: Orchestrator/Analyst artifacts not in `orchestration-analysis-report/` subfolder
 10. **Incomplete examples**: Examples section missing output file structure or showing unrealistic content
